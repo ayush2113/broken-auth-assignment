@@ -1,0 +1,15 @@
+PS C:\Users\Lenovo\OneDrive - Moradabad Institute Of Technology\Desktop\test\broken_auth_assignment> curl.exe -X POST http://localhost:3000/auth/login -H "Content-Type: application/json" -d '{\"email\":\"myname@example.com\",\"password\":\"password123\"}'
+{"message":"OTP sent","loginSessionId":"x4v3f"}
+
+POST /auth/login
+[OTP] Session x4v3f generated - OTP: 164082
+POST /auth/login -> 200 (17ms)
+
+PS C:\Users\Lenovo\OneDrive - Moradabad Institute Of Technology\Desktop\test\broken_auth_assignment> curl.exe -c cookies.txt -X POST http://localhost:3000/auth/verify-otp -H "Content-Type: application/json" -d '{\"loginSessionId\":\"x4v3f\",\"otp\":\"164082\"}'
+{"message":"OTP verified","sessionId":"x4v3f"}
+
+PS C:\Users\Lenovo\OneDrive - Moradabad Institute Of Technology\Desktop\test\broken_auth_assignment> curl.exe -b cookies.txt -X POST http://localhost:3000/auth/token
+{"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im15bmFtZUBleGFtcGxlLmNvbSIsInNlc3Npb25JZCI6Ing0djNmIiwiaWF0IjoxNzcwOTkyNjY2LCJleHAiOjE3NzA5OTM1NjZ9.swepCSh7V5-IXf8_UrB_VAbDc6mxhLxivZpQ_yYoxFc","expires_in":900}
+
+PS C:\Users\Lenovo\OneDrive - Moradabad Institute Of Technology\Desktop\test\broken_auth_assignment> curl.exe -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im15bmFtZUBleGFtcGxlLmNvbSIsInNlc3Npb25JZCI6Ing0djNmIiwiaWF0IjoxNzcwOTkyNjY2LCJleHAiOjE3NzA5OTM1NjZ9.swepCSh7V5-IXf8_UrB_VAbDc6mxhLxivZpQ_yYoxFc" http://localhost:3000/protected
+{"message":"Access granted","user":{"email":"myname@example.com","sessionId":"x4v3f","iat":1770992666,"exp":1770993566},"success_flag":"FLAG-bXluYW1lQGV4YW1wbGUuY29tX0NPTVBMRVRFRF9BU1NJR05NRU5U"}
